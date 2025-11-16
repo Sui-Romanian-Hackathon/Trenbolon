@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUI Payment Verifier - Testnet</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>🌊 SUI Payment Verifier</h1>
+                <span class="badge">Testnet</span>
+            </div>
+            <div class="network-info">
+                <span class="network-status">● Connected to Testnet</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="verification-card">
+                <div class="card-header">
+                    <h2>Verificare Plată</h2>
+                    <p class="subtitle">Introdu adresa ta pentru a verifica dacă ai trimis 0.05 SUI</p>
+                </div>
+
+                <div class="card-body">
+                    <div class="input-group">
+                        <label for="address">Adresa ta SUI</label>
+                        <input 
+                            type="text" 
+                            id="address" 
+                            placeholder="0x..." 
+                            class="address-input"
+                        >
+                        <small class="input-hint">Introdu adresa ta din wallet</small>
+                    </div>
+
+                    <button id="verifyBtn" class="btn-primary">
+                        <span id="btnText">Verifică Plata</span>
+                        <span id="btnLoader" class="loader" style="display: none;"></span>
+                    </button>
+
+                    <div id="result" class="result-container" style="display: none;">
+                        <div id="resultContent"></div>
+                    </div>
+
+                    <div class="info-box">
+                        <h3>📋 Informații</h3>
+                        <div class="info-item">
+                            <span class="label">Suma necesară:</span>
+                            <span class="value">0.05 SUI</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Adresa destinație:</span>
+                            <span class="value mono">0x668d38...4bb6f271</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">Network:</span>
+                            <span class="value">Testnet</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="instructions-card">
+                <h3>📝 Cum funcționează?</h3>
+                <ol class="steps">
+                    <li>Trimite exact <strong>0.05 SUI</strong> la adresa specificată mai sus</li>
+                    <li>Introdu adresa ta SUI în câmpul de mai sus</li>
+                    <li>Apasă butonul "Verifică Plata"</li>
+                    <li>Dacă plata este confirmată, vei fi redirecționat automat</li>
+                </ol>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by SUI Network | Testnet Environment</p>
+        </footer>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+sui-payment-verifier/
+├── .gitignore
+├── GHID_RAPID.md
+├── README.md
+├── index.html
+├── package.json
+├── server.js
+├── start.bat
+├── start.sh
+├── css/
+│   └── style.css
+├── js/
+│   ├── app.js
+│   └── config.js
+└── move/
+    ├── Move.toml
+    └── sources/
+        └── verifier.move

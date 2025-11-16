@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Monte Carlo Analyzer - Ultra-Realistic Edition</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎲 Crypto Monte Carlo Analyzer</h1>
+            <p class="subtitle">Ultra-Realistic Edition cu GARCH(1,1), Jump-Diffusion & t-Student</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="Caută criptomonedă (ex: bitcoin, ethereum, solana)..." autocomplete="off">
+                <button id="searchBtn">🔍 Caută</button>
+            </div>
+            <div id="searchResults" class="search-results"></div>
+        </div>
+
+        <div id="loadingSection" class="loading-section" style="display: none;">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Analizez criptomoneda...</p>
+            <p class="loading-subtext">Rulare simulări Monte Carlo ultra-realiste...</p>
+        </div>
+
+        <div id="resultsSection" class="results-section" style="display: none;">
+            <div class="results-header">
+                <div class="coin-info">
+                    <h2 id="coinName"></h2>
+                    <p id="timestamp"></p>
+                </div>
+                <div class="final-score-container">
+                    <div class="final-score" id="finalScore"></div>
+                    <div class="rating" id="rating"></div>
+                </div>
+            </div>
+
+            <div class="recommendation-box" id="recommendationBox"></div>
+
+            <div class="scores-grid">
+                <div class="score-card">
+                    <div class="score-icon">🎲</div>
+                    <div class="score-label">Monte Carlo</div>
+                    <div class="score-value" id="mcScore"></div>
+                    <div class="score-weight">35% din scor</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-icon">📈</div>
+                    <div class="score-label">Analiza Tehnică</div>
+                    <div class="score-value" id="techScore"></div>
+                    <div class="score-weight">35% din scor</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-icon">🤝</div>
+                    <div class="score-label">Sponsori</div>
+                    <div class="score-value" id="sponsorScore"></div>
+                    <div class="score-weight">15% din scor</div>
+                </div>
+                <div class="score-card">
+                    <div class="score-icon">💬</div>
+                    <div class="score-label">Forumuri</div>
+                    <div class="score-value" id="forumScore"></div>
+                    <div class="score-weight">15% din scor</div>
+                </div>
+            </div>
+
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="monte-carlo">🎲 Monte Carlo</button>
+                <button class="tab-btn" data-tab="technical">📈 Analiza Tehnică</button>
+                <button class="tab-btn" data-tab="sponsors">🤝 Sponsori</button>
+                <button class="tab-btn" data-tab="forums">💬 Forumuri</button>
+            </div>
+
+            <div id="monte-carlo" class="tab-content active">
+                <div class="section-header">
+                    <h3>📊 Simulări Monte Carlo Ultra-Realiste</h3>
+                </div>
+                
+                <div class="model-tabs">
+                    <button class="model-btn active" data-model="GBM">GBM cu GARCH(1,1)</button>
+                    <button class="model-btn" data-model="t-Student">t-Student</button>
+                    <button class="model-btn" data-model="Jump-Diffusion">Jump-Diffusion</button>
+                </div>
+
+                <div id="chartContainer" class="chart-container">
+                    <canvas id="mcChart"></canvas>
+                </div>
+
+                <div id="mcMetrics" class="metrics-grid"></div>
+
+                <div id="calibrationInfo" class="calibration-info"></div>
+            </div>
+
+            <div id="technical" class="tab-content">
+                <div class="section-header">
+                    <h3>📈 Analiza Tehnică Detaliată</h3>
+                </div>
+                <div id="technicalMetrics" class="metrics-grid"></div>
+            </div>
+
+            <div id="sponsors" class="tab-content">
+                <div class="section-header">
+                    <h3>🤝 Analiza Sponsorilor și Ecosistem</h3>
+                </div>
+                <div id="sponsorStats" class="sponsor-stats"></div>
+                <div id="topSponsors" class="top-sponsors"></div>
+                <div id="sponsorsList" class="sponsors-list"></div>
+            </div>
+
+            <div id="forums" class="tab-content">
+                <div class="section-header">
+                    <h3>💬 Analiza Forumurilor și Sentiment</h3>
+                </div>
+                <div id="forumStats" class="forum-stats"></div>
+                <div id="sentimentChart" class="sentiment-chart"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
